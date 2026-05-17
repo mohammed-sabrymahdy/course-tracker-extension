@@ -1,0 +1,431 @@
+/* ── CSS Variables ──────────────────────────────────────────────── */
+:root {
+  --ct-green: #22c55e;
+  --ct-green-light: #4ade80;
+  --ct-green-dark: #16a34a;
+  --ct-amber: #f59e0b;
+  --ct-red: #ef4444;
+  --ct-bg: rgba(30, 30, 30, 0.96);
+  --ct-bg-light: rgba(255, 255, 255, 0.97);
+  --ct-border: rgba(255, 255, 255, 0.1);
+  --ct-border-light: rgba(0, 0, 0, 0.1);
+  --ct-text: #e2e8f0;
+  --ct-text-light: #1e293b;
+  --ct-sub: #94a3b8;
+  --ct-radius: 10px;
+  --ct-font: "YouTube Sans", "Roboto", sans-serif;
+  --ct-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --ct-transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* YouTube dark-mode detection */
+html[dark] {
+  --ct-surface: rgba(24, 24, 24, 0.97);
+  --ct-on-surf: #e2e8f0;
+  --ct-on-sub: #94a3b8;
+}
+html:not([dark]) {
+  --ct-surface: rgba(248, 250, 252, 0.97);
+  --ct-on-surf: #1e293b;
+  --ct-on-sub: #64748b;
+}
+
+/* ── Progress Bar Container ─────────────────────────────────────── */
+#ct-progress-container {
+  margin: 10px 12px 6px;
+  padding: 12px 14px;
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius);
+  box-shadow: var(--ct-shadow);
+  font-family: var(--ct-font);
+  color: var(--ct-on-surf);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: ct-slide-in 0.3s var(--ct-transition);
+  z-index: 100;
+  position: relative;
+}
+
+@keyframes ct-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Header Row ─────────────────────────────────────────────────── */
+.ct-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ct-logo {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ct-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ct-on-surf);
+  flex: 1;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+/* ── Action Buttons ─────────────────────────────────────────────── */
+.ct-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.ct-action-btn {
+  background: transparent;
+  border: 1px solid var(--ct-border);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ct-on-surf);
+  line-height: 1.4;
+  transition: all var(--ct-transition);
+  opacity: 0.7;
+}
+
+.ct-action-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(1.05);
+}
+
+.ct-action-btn.ct-reset:hover {
+  color: var(--ct-red);
+  border-color: var(--ct-red);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* ── Stats Row ──────────────────────────────────────────────────── */
+.ct-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.ct-count {
+  font-size: 12px;
+  color: var(--ct-on-sub);
+}
+
+.ct-pct {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ct-green);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ── Progress Bar Track ─────────────────────────────────────────── */
+.ct-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+html:not([dark]) .ct-bar-track {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.ct-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--ct-green-dark),
+    var(--ct-green-light)
+  );
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.ct-bar-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  animation: ct-shimmer 2s infinite;
+}
+
+@keyframes ct-shimmer {
+  from {
+    left: -100%;
+  }
+  to {
+    left: 200%;
+  }
+}
+
+.ct-bar-fill.ct-bar-mid {
+  background: linear-gradient(90deg, #0ea5e9, var(--ct-green));
+}
+
+.ct-bar-fill.ct-bar-complete {
+  background: linear-gradient(
+    90deg,
+    var(--ct-green-dark),
+    var(--ct-green-light),
+    #a3e635
+  );
+}
+
+/* ── Confirm Panel ──────────────────────────────────────────────── */
+.ct-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ct-on-surf);
+  text-align: center;
+}
+
+.ct-confirm-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.ct-btn-danger {
+  background: var(--ct-red);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--ct-transition);
+}
+
+.ct-btn-danger:hover {
+  background: #dc2626;
+}
+
+.ct-btn-cancel {
+  background: transparent;
+  border: 1px solid var(--ct-border);
+  color: var(--ct-on-surf);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--ct-transition);
+}
+
+.ct-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Badge (on playlist items) ──────────────────────────────────── */
+.ct-badge {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+  user-select: none;
+  font-family: var(--ct-font);
+  line-height: 1;
+}
+
+.ct-badge:hover {
+  transform: translateY(-50%) scale(1.18);
+}
+
+.ct-badge-done {
+  background: var(--ct-green);
+  color: #fff;
+  box-shadow:
+    0 0 0 2px rgba(34, 197, 94, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: ct-badge-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ct-badge-pop {
+  0% {
+    transform: translateY(-50%) scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.ct-badge-partial {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1.5px solid var(--ct-amber);
+  color: var(--ct-amber);
+  font-size: 9px;
+}
+
+.ct-badge-empty {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+}
+
+html:not([dark]) .ct-badge-empty {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.ct-badge-ignored {
+  background: rgba(148, 163, 184, 0.15);
+  border: 1.5px dashed rgba(148, 163, 184, 0.4);
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Ripple effect on completion */
+.ct-badge-ripple {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--ct-green);
+  animation: ct-ripple 0.7s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ct-ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ── Flash on playlist item ─────────────────────────────────────── */
+.ct-item-flash {
+  animation: ct-flash 1.2s ease-out;
+}
+
+@keyframes ct-flash {
+  0% {
+    background: rgba(34, 197, 94, 0);
+  }
+  20% {
+    background: rgba(34, 197, 94, 0.15);
+  }
+  100% {
+    background: rgba(34, 197, 94, 0);
+  }
+}
+
+/* ── Mark-as-Completed Button ───────────────────────────────────── */
+#ct-mark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 4px;
+  padding: 8px 18px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1.5px solid var(--ct-green);
+  color: var(--ct-green);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--ct-font);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all var(--ct-transition);
+  letter-spacing: 0.02em;
+}
+
+#ct-mark-btn:hover {
+  background: rgba(34, 197, 94, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.2);
+}
+
+#ct-mark-btn.ct-mark-btn-done {
+  background: var(--ct-green);
+  color: #fff;
+}
+
+/* ── Toast Notification ─────────────────────────────────────────── */
+.ct-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: rgba(20, 20, 20, 0.95);
+  color: #e2e8f0;
+  padding: 10px 22px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-family: var(--ct-font);
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ct-toast.ct-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Responsive tweaks ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  #ct-progress-container {
+    margin: 8px 8px 4px;
+    padding: 10px 12px;
+  }
+  .ct-badge {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+}
